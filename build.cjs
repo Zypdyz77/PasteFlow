@@ -1,0 +1,8 @@
+const fs=require('node:fs'),path=require('node:path')
+const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8')
+const html=read('index.html')
+  .replaceAll("'self'","'unsafe-inline'")
+  .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>')
+  .replace(/<script defer.*<\/script>/,'')
+  .replace('</body>',()=>'<script>'+read('flow.js')+'\n</script>\n<script>'+read('ui.js')+'\n</script></body>')
+fs.writeFileSync(path.join(__dirname,'PasteFlow.html'),html)

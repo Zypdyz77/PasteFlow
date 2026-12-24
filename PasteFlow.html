@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>PasteFlow · 文本工作台</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#192039;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;--blue:#304fdc;--line:#e0e4ee}
+.wrap{width:min(94%,1340px);margin:auto}.bar,strong,.layout,#steps,.panels{display:flex;align-items:center;gap:12px}.bar{justify-content:space-between}header{background:white;border-bottom:1px solid var(--line);padding:17px 0}strong{font-size:24px;letter-spacing:-1px}.privacy{font-size:13px;color:#127356;background:#eaf8f2;border-radius:20px;padding:6px 14px}
+.title{margin:26px 0 22px}h1{font-size:27px;margin:0}button{font:inherit;font-size:14px;border:1px solid var(--line);color:#394461;border-radius:9px;cursor:pointer;padding:8px 14px;background:white}button:hover{color:var(--blue);background:#f2f5ff}button:disabled{opacity:.5;cursor:default}button+button{margin-left:8px}
+.layout{align-items:stretch;gap:24px;margin-bottom:32px}nav,.work,dialog{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 3px 12px #24356404}nav{flex:0 0 210px;padding:12px}nav h2{font-size:12px;font-weight:600;color:#717d96;margin:15px 12px 6px;letter-spacing:1px}nav button{width:100%;text-align:left;padding:9px;border:none}nav button+button{margin:0}nav i{display:inline-block;width:34px;text-align:center;margin-right:6px;font:bold 15px Consolas,monospace;color:#637193}nav [aria-pressed=true],#steps button,small{background:#edf1ff;color:var(--blue);font-weight:600}nav [aria-pressed=true] i{color:inherit}
+.work{flex:1;min-width:0;display:flex;flex-direction:column}input{accent-color:var(--blue)}.work>.bar label{font-size:14px;color:#485576;cursor:pointer}#steps{flex-wrap:wrap;margin-top:14px;gap:6px;color:#7683a1}#steps button{border:none;margin:0}#hint,.bottom,footer{color:#64718b;font-size:13px}#hint{margin:12px 0 20px}.panels{align-items:stretch;flex:1;gap:16px}section{width:50%;min-width:0;display:flex;flex-direction:column;border:1px solid #d9dfeb;border-radius:13px;overflow:hidden}section:focus-within{border-color:#7590fb;box-shadow:0 0 0 3px #eff2ff}section .bar{padding:12px 16px;border-bottom:1px solid var(--line);font-weight:600}small{padding:3px 7px;border-radius:5px;margin-left:5px;font-size:11px}#copy{background:var(--blue);color:white;border-color:var(--blue)}#copy:hover{background:#213db9}textarea{resize:none;flex:1;width:100%;min-height:330px;outline:none;border:0;font:15px/1.95 Consolas,"Microsoft YaHei",sans-serif;color:#26324c;padding:18px;tab-size:5}footer{padding:10px 16px}section:last-child textarea,section:last-child footer{background:#fafbff}.bottom{margin-top:16px}.bottom button{flex-shrink:0}.error{color:#ae402d}dialog::backdrop{background:#16244a55}
+@media(max-width:960px){.layout{display:block}nav{margin-bottom:14px}nav button{width:auto}nav h2{display:none}.work{padding:16px}}
+@media(max-width:700px){.panels{display:block}section{width:100%;margin-bottom:12px}textarea{min-height:210px}h1{font-size:20px}button{padding:7px 9px}.title{margin:14px 0}nav{display:flex;overflow:auto;white-space:nowrap}nav button{flex-shrink:0}strong{font-size:20px}.privacy{padding:5px 9px}.bottom{margin:0}}
+
+[hidden]{display:none!important}
+.title{flex-wrap:wrap}
+.title div{display:flex;flex-wrap:wrap;gap:8px}
+.title button{margin:0}
+@media(min-width:701px){
+  section{flex:none;width:calc(50% - 8px);width:round(down,50% - 8px,1px)}
+}
+.options{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;font-size:13px;color:#495779}
+.options:has(label:not([hidden]),button:not([hidden]),span:not(:empty)){margin:0 0 14px}
+.options button{font-size:13px;padding:5px 10px;color:var(--blue)}
+#hint{margin:10px 0 14px}
+textarea,.grid{font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;min-height:320px;max-height:62vh;flex:1 1 320px;padding:14px 16px;overflow:auto;scrollbar-gutter:stable}
+textarea{field-sizing:content;flex-basis:auto;tab-size:4}
+textarea.tabular{white-space:pre;overflow-wrap:normal;overflow-x:auto}
+footer{margin-top:auto}
+.grid{padding:12px;max-height:420px}
+.grid table{width:100%;table-layout:fixed;border-spacing:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.grid td,.grid th{text-align:left;padding:9px 10px;overflow-wrap:anywhere;white-space:pre-wrap;vertical-align:top}
+.grid th{background:#f1f4fe;color:#344675}
+.grid td{border-top:1px solid var(--line)}
+.grid tr:nth-child(odd) td{background:#f9faff}
+.grid :is(td,th)+:is(td,th){border-left:1px solid var(--line)}
+.grid .markdown th{box-shadow:inset 0 -2px #8ca0f6}
+section .bar{flex-shrink:0}
+@media(max-width:700px){
+  .grid,textarea{min-height:155px;max-height:420px;flex:0 0 auto;padding:12px}
+  textarea{height:auto;min-height:210px}
+  .grid{scrollbar-gutter:auto}
+  .grid td,.grid th{padding:7px 8px}
+  section .bar{padding:9px 12px}
+  footer{padding:7px 12px}
+  .work{padding:12px}
+  .grid{padding:8px}
+}
+</style>
+
+</head>
+<body>
+<header><div class="wrap bar"><strong><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#3457e9"/><path fill="white" d="M9 11h22l-4 6H9zm0 9h16l-4 6H9zm0 9h10l-4 5H9z" transform="translate(0 -2)"/></svg>PasteFlow</strong><span class="privacy">●　仅在本机处理</span></div></header>
+<main class="wrap">
+<div class="bar title"><h1>文本工作台</h1><div><button id="undo" hidden>撤销清空</button><button id="example">载入示例</button><button id="clear">清空文本</button></div></div>
+<div class="layout">
+<nav id="tools" aria-label="处理工具"></nav>
+<div class="work">
+<div class="bar"><b>处理步骤</b><label><input type="checkbox" id="multi"> 组合多个工具</label></div>
+<div id="steps"></div>
+<p id="hint"></p>
+<div class="options">
+<label id="linkOption"><input type="checkbox" id="links" checked> 保留链接地址</label>
+<button id="view" hidden>查看原始文本</button>
+<span id="viewInfo"></span>
+</div>
+<div class="panels">
+<section><div class="bar"><label for="source">原文 <small id="tag">示例</small></label><button id="paste">粘贴</button></div>
+<div class="grid" hidden id="inputGrid" tabindex="0" aria-label="原文表格"></div>
+<textarea id="source" spellcheck="false" placeholder="在这里粘贴文本，或从 Excel 复制表格…"></textarea>
+<footer id="inCount"></footer></section>
+<section><div class="bar"><label for="out">处理结果</label><button id="copy">复制结果</button></div>
+<div class="grid" hidden id="outputGrid" tabindex="0" aria-label="结果表格"></div>
+<textarea id="out" spellcheck="false" readonly placeholder="处理结果将实时显示在这里"></textarea>
+<footer id="outCount"></footer></section>
+</div>
+<div class="bar bottom"><span id="status" role="status"></span><button id="download">↓ 保存为 TXT</button></div>
+</div></div>
+</main>
+<dialog id="confirm"><h3>用示例替换原文？</h3><p>当前输入的文本将被清除。</p><form method="dialog"><button>取消</button><button value="yes">替换</button></form></dialog>
+<script>'use strict'
+const Flow = (() => {
+  const unique = items => [...new Set(items)].join('\n')
+  const lines = s => s.split('\n')
+  function plain(s,{links=true}={}) {
+    let fence = ''
+    const out = []
+    for (let line of lines(s)) {
+      if (fence) {
+        if (line.trim() === fence) fence = ''
+        else out.push(line)
+        continue
+      }
+      const m = line.match(/^ {0,3}(\x60{3,}|~{3,})/)
+      if (m) { fence = m[1]; continue }
+      if (/^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/.test(line)) continue
+      const saved=[]
+      let marker='\u0000'
+      while(line.includes(marker))marker+='\u0001'
+      const keep=text=>marker+saved.push(text)+marker
+      out.push(line.replace(/^(?:\s*>\s?)+/,'').replace(/^ {0,3}#{1,6}\s+/,'')
+        .replace(/\x60([^\x60]+)\x60/g,(_,code)=>keep(code))
+        .replace(/^(\s*)[-+*]\s+/,'$1• ')
+        .replace(/((?<![ \t])[ \t]*)(!?)\[([^\]\[]*)\]\(((?:[^()]|\([^()]*\))*)\)([ \t]*)/g,
+          (all,left,img,label,url,right,pos,str)=>{
+            label=label.trim()
+            url=url.trim()
+            const han=/\p{Script=Han}/u
+            const before=str[pos-1]||''
+            const after=str.slice(pos+all.length,pos+all.length+1)
+            if(han.test(before)&&han.test(label[0]||''))left=''
+            if(han.test(after)&&han.test(label.at(-1)||''))right=''
+            const address=img||!links||!url||label===url?'':keep(label?(han.test(label)?'':' ')+'('+url+')':url)
+            return left+label+address+right
+          })
+        .replace(/(\*\*|__|~~)(.+?)\1/g,'$2')
+        .replace(/\*([^*\s](?:[^*]*?[^*\s])?)\*/g,'$1')
+        .replace(/(^|\s)_([^_]+)_(?=\s|$)/g,'$1$2')
+        .replace(new RegExp(marker+'(\\d+)'+marker,'g'),(_,i)=>saved[i-1]))
+    }
+    return out.join('\n')
+  }
+  function pdf(s) {
+    return s.split(/\n[ \t]*\n+/).map(block => lines(block).map(t=>t.trim()).reduce((a,b)=>{
+      if (!a || !b) return a+b
+      if (/^(?:[•●▪]|[-*]\s|\d+[.、)]\s)/.test(b)) return a+'\n'+b
+      return a+(/[\p{Script=Han}，。？！；：、“（]$/u.test(a)||/^[\p{Script=Han}，。？！；：、”）]/u.test(b)||a.endsWith('-')?'':' ')+b
+    },'')).join('\n\n')
+  }
+  function table(s, toMD) {
+    if (!s.trim()) return ''
+    const rows=lines(s.replace(/\n+$/,''))
+    if (toMD && /(?:^|[\t\n])"/.test(s)) throw Error('暂不支持带引号的 Excel 字段，请先检查单元格内的换行和制表符。')
+    const data=rows.map(line => {
+      if (toMD) return line.split('\t').map(x=>x.replace(/\\/g,'\\\\').replace(/\|/g,'\\|'))
+      const parts=['']
+      for(let i=0;i<line.length;i++){
+        const c=line[i]
+        if(c==='\\' && ['|','\\'].includes(line[i+1])) parts[parts.length-1]+=line[++i]
+        else if(c==='|') parts.push('')
+        else parts[parts.length-1]+=c
+      }
+      if(line.trimStart().startsWith('|')) parts.shift()
+      if(parts.at(-1)?.trim()==='' && line.trimEnd().endsWith('|')) parts.pop()
+      return parts.map(x=>x.trim())
+    })
+    const n=data[0].length
+    if (!n || (toMD && n<2)) throw Error('请从 Excel 复制至少两列，列之间需要制表符。')
+    if(data.some(r=>r.length!==n)) throw Error('各行列数不同，请检查空行、分隔符或单元格内换行。')
+    if(toMD){
+      data.splice(1,0,Array(n).fill('---'))
+      return data.map(r=>'| '+r.join(' | ')+' |').join('\n')
+    }
+    if(!data[1]?.every(x=>/^:?-{3,}:?$/.test(x))) throw Error('未找到 Markdown 表头分隔行，请参考示例。')
+    data.splice(1,1)
+    if(data.flat().some(x=>x.includes('\t'))) throw Error('单元格内有制表符，无法可靠分列。')
+    return data.map(r=>r.join('\t')).join('\n')
+  }
+  const cn=',.!?;:()', zh='，。！？；：（）'
+  function urls(s){
+    const found=s.match(/https?:\/\/[^\s<>"'，。！？；、（）【】]+/gi)||[]
+    return unique(found.map(value=>{
+      let end=value.replace(/[.,;!?]+$/,'')
+      for(const [open,close] of [['(',')'],['[',']']]){
+        const extra=end.split(close).length-end.split(open).length
+        let n=0
+        while(n<extra && end.at(-1-n)===close)n++
+        if(n)end=end.slice(0,-n)
+      }
+      return end
+    }))
+  }
+  const actions={
+    plain,pdf,md:s=>table(s,true),excel:s=>table(s,false),
+    trim:s=>lines(s).map(t=>t.trim()).join('\n'),
+    blank:s=>lines(s).filter(t=>t.trim()).join('\n'),
+    uniq:s=>unique(lines(s)),
+    sort:s=>lines(s).sort(new Intl.Collator('zh-CN',{numeric:true}).compare).join('\n'),
+    url:urls,
+    mail:s=>unique(s.match(/[\w.+%-]+@[\w.-]+\.[a-z]{2,}/gi)||[]),
+    cn:s=>s.replace(/[,.!?;:()]/g,(c,i)=>/\d/.test(s[i-1])&&/\d/.test(s[i+1])?c:zh[cn.indexOf(c)]),
+    en:s=>s.replace(/[，。！？；：（）]/g,c=>cn[zh.indexOf(c)])
+  }
+  return (s,steps,options)=>steps.reduce((v,key)=>actions[key](v,options),s.replace(/\r\n?/g,'\n'))
+})()
+if(typeof module!=='undefined') module.exports=Flow
+
+</script>
+<script>'use strict'
+const $=id=>document.getElementById(id)
+const list='  产品组  \n设计组\n\n产品组\n运营组\n设计组'
+const contact='项目主页 https://example.org\n联系 team@example.org，或访问 https://example.org/docs。\n投稿 hello@example.org'
+const defs={
+ plain:['M↓','去 Markdown','去掉常见的标题、加粗和列表标记，保留代码块内容。','# 本周工作小结\n\n**已完成**\n- 整理用户反馈\n- 更新使用手册\n\n> 下周重点：优化导出体验。\n\n查看 [完整记录](https://example.org)'],
+ pdf:['¶','合并 PDF 断行','合并段内断行，保留空行分隔的段落。请复核标题、列表与英文断词。','一段从 PDF 中复制的文字，\n可能会在页面边缘被截断，\n读起来不太连贯。\n\n保留段落之间的空行，\n让文字更易阅读。'],
+ md:['▦','Excel → MD','从 Excel 复制多列普通文本，第一行用作 Markdown 表头。','项目\t负责人\t进度\n首页\t小林\t完成\n文档\t阿青\t进行中'],
+ excel:['⇥','MD → Excel','将 Markdown 表格转为制表符分隔文本。粘贴进 Excel 前请检查来源和公式。','| 项目 | 负责人 | 进度 |\n| --- | --- | --- |\n| 首页 | 小林 | 完成 |\n| 文档 | 阿青 | 进行中 |'],
+ trim:['↔','去首尾空格','删除每行首尾空白，也会删除制表符。',list],
+ blank:['≡','删除空行','删除空行以及只含空白的行。',list],
+ uniq:['≠','逐行去重','完全相同的行只保留第一次出现的内容。',list],
+ sort:['A↓','按行排序','按中文和自然数字顺序升序排列。','文档 11\n文档 2\n文档 1'],
+ url:['↗','提取网址','提取常见的 HTTP 和 HTTPS 链接并去重。',contact],
+ mail:['@','提取邮箱','提取常见邮箱地址并去重。',contact],
+ cn:['。','转中文标点','替换常用半角标点，跳过数字之间的标点。网址和代码也可能受到影响。','你好,今天的气温是 22.5 度!'],
+ en:['.','转英文标点','将常见中文标点转换为半角标点。','Hello，PasteFlow！']
+}
+let steps=['plain'],sample=true
+const src=$('source'),out=$('out')
+function status(s,err=false){$('status').textContent=s;$('status').className=err?'error':''}
+function count(s){return (s?s.split('\n').length:0)+' 行　·　'+Array.from(s).length+' 字符'}
+let preview=true
+const grids=[$('inputGrid'),$('outputGrid')]
+const ruler=document.createElement('canvas').getContext('2d')
+function spaceColumns(field,enabled){
+  field.classList.toggle('tabular',enabled)
+  if(!enabled){
+    field.style.removeProperty('tab-size')
+    return
+  }
+  // Measure only fields followed by a tab. Leave the actual TSV untouched.
+  const font=getComputedStyle(field)
+  const em=parseFloat(font.fontSize)
+  ruler.font=font.fontSize+' '+font.fontFamily
+  let widest=0
+  const widths=new Map()
+  for(const line of field.value.split('\n')){
+    const cells=line.split('\t')
+    for(let i=0;i<cells.length-1;i++){
+      const text=cells[i]
+      if(!widths.has(text))widths.set(text,ruler.measureText(text).width)
+      widest=Math.max(widest,widths.get(text))
+    }
+  }
+  field.style.tabSize=Math.ceil(Math.max(em*4.5,widest+em*1.4))+'px'
+}
+function displayTable(){
+  const mode=steps.length===1 && ['md','excel'].includes(steps[0]) && out.value ? steps[0] : ''
+  const text=mode==='md'?src.value:out.value
+  const rows=mode?text.replace(/\n+$/,'').split('\n').map(r=>r.split('\t')):[]
+  const available=mode && rows.length*rows[0].length<=6000
+  const show=available&&preview
+  $('view').hidden=!available
+  $('view').textContent=show?'编辑 / 查看原始文本':'对齐预览'
+  $('viewInfo').textContent=show?'表格预览 · 复制为 '+(mode==='md'?'Markdown':'Excel 制表符文本'):mode&&!available?'大表格使用原始文本视图':''
+  $('linkOption').hidden=!steps.includes('plain')
+  src.hidden=out.hidden=!!show
+  spaceColumns(src,!show && steps[0]==='md' && src.value.includes('\t'))
+  spaceColumns(out,!show && steps.includes('excel') && out.value.includes('\t'))
+  grids.forEach((grid,index)=>{
+    grid.hidden=!show
+    grid.replaceChildren()
+    if(!show)return
+    const table=document.createElement('table')
+    const markdown=(mode==='md')===Boolean(index)
+    table.className=markdown?'markdown':''
+    table.style.minWidth=(rows[0].length*98)+'px'
+    for(const [i,row] of rows.entries()){
+      const tr=table.insertRow()
+      for(const value of row){
+        const cell=document.createElement(i?'td':'th')
+        cell.textContent=value
+        tr.append(cell)
+      }
+    }
+    grid.append(table)
+    grid.scrollTop=grid.scrollLeft=0
+  })
+}
+grids.forEach((grid,i)=>grid.onscroll=()=>{
+  const other=grids[1-i]
+  other.scrollLeft=grid.scrollLeft
+  other.scrollTop=grid.scrollTop
+})
+function render(){
+  $('tag').hidden=!sample
+  $('inCount').textContent=count(src.value)
+  out.value=''
+  try{
+    out.value=Flow(src.value,steps,{links:$('links').checked})
+    status(src.value&&!out.value?'处理后没有内容，请检查原文或步骤。':sample?'当前为示例，按 Ctrl + V 可直接替换。':'原文保留，切换工具可重新处理。')
+    if(steps.includes('excel') && /(?:^|[\n\t]) *[=+@-]/.test(out.value))
+      status('有单元格可能被识别为公式，请先核对来源，再粘贴到文本格式的列中。',true)
+  }catch(e){status(e.message,true)}
+  displayTable()
+  out.scrollTop=out.scrollLeft=0
+  $('outCount').textContent=count(out.value)
+  $('copy').disabled=$('download').disabled=!out.value
+}
+function update(){
+  for(const b of $('tools').querySelectorAll('button')) b.setAttribute('aria-pressed',String(steps.includes(b.id)))
+  $('steps').replaceChildren()
+  steps.forEach((k,i)=>{
+    if(i)$('steps').append(' → ')
+    const b=document.createElement('button')
+    b.textContent=(i+1)+'　'+defs[k][1]+'　×'
+    b.title='移除此步骤'
+    b.onclick=()=>{steps.splice(i,1);update()}
+    $('steps').append(b)
+  })
+  $('hint').textContent=steps.length?defs[steps.at(-1)][2]:'请选择工具，或直接复制无格式纯文本。'
+  if(sample)src.value=defs[steps[0]||'plain'][3]
+  preview=true
+  src.scrollTop=src.scrollLeft=0
+  render()
+}
+for(const [k,[icon,name]] of Object.entries(defs)){
+  const group={plain:'格式转换',trim:'按行整理',url:'提取与标点'}[k]
+  if(group){const h=document.createElement('h2');h.textContent=group;$('tools').append(h)}
+  const b=document.createElement('button'),i=document.createElement('i')
+  i.textContent=icon;i.setAttribute('aria-hidden','true');b.id=k;b.append(i,name)
+  b.onclick=()=>{
+    steps=$('multi').checked?(steps.includes(k)?steps.filter(x=>x!==k):[...steps,k]):[k]
+    update()
+  }
+  $('tools').append(b)
+}
+$('multi').onchange=()=>{if(!$('multi').checked)steps=steps.slice(-1);update()}
+function edit(){
+  preview=false
+  displayTable()
+  src.focus({preventScroll:true})
+  if(sample)src.select()
+}
+$('view').onclick=()=>{if(preview)edit();else{preview=true;displayTable()}}
+$('links').onchange=render
+$('inputGrid').ondblclick=edit
+src.oninput=e=>{sample=false;preview=e.inputType==='insertFromPaste';render()}
+src.addEventListener('beforeinput',e=>{if(sample&&e.inputType?.startsWith('insert')&&!e.isComposing)src.select()})
+src.addEventListener('compositionstart',()=>{if(sample)src.select()})
+src.addEventListener('compositionend',()=>{sample=false;render()})
+src.addEventListener('paste',()=>{if(sample)src.select()})
+document.addEventListener('paste',e=>{
+  if(e.target===src||e.target===out||$('confirm').open)return
+  const text=e.clipboardData?.getData('text/plain')
+  if(text){e.preventDefault();setInput(text)}
+})
+function setInput(s){if(s)discardUndo();sample=false;src.value=s;preview=true;render();if(!src.hidden)src.focus({preventScroll:true})}
+let cleared=''
+function discardUndo(){cleared='';$('undo').hidden=true}
+$('clear').onclick=()=>{
+  if(!sample && src.value){cleared=src.value;$('undo').hidden=false}
+  setInput('')
+}
+$('undo').onclick=()=>{setInput(cleared);discardUndo()}
+src.addEventListener('input',discardUndo)
+$('example').onclick=()=>{
+  discardUndo()
+  if(!sample&&src.value){$('confirm').returnValue='';$('confirm').showModal()}
+  else{sample=true;update()}
+}
+$('confirm').onclose=()=>{if($('confirm').returnValue==='yes'){sample=true;update()}}
+$('paste').onclick=async()=>{
+  try{const s=await navigator.clipboard.readText();if(s)setInput(s);else status('剪贴板没有纯文本。')}
+  catch{edit();src.select();status('请按 Ctrl + V 粘贴。')}
+}
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(out.value);status('已复制处理结果。')}
+  catch{preview=false;displayTable();out.focus();out.select();status('已选中结果，请按 Ctrl + C 复制。')}
+}
+$('download').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+out.value],{type:'text/plain;charset=utf-8'}))
+  a.download='PasteFlow.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+update()
+
+</script></body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>PasteFlow · 文本工作台</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="flow.js"></script><script defer src="ui.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><strong><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#3457e9"/><path fill="white" d="M9 11h22l-4 6H9zm0 9h16l-4 6H9zm0 9h10l-4 5H9z" transform="translate(0 -2)"/></svg>PasteFlow</strong><span class="privacy">●　仅在本机处理</span></div></header>
+<main class="wrap">
+<div class="bar title"><h1>文本工作台</h1><div><button id="undo" hidden>撤销清空</button><button id="example">载入示例</button><button id="clear">清空文本</button></div></div>
+<div class="layout">
+<nav id="tools" aria-label="处理工具"></nav>
+<div class="work">
+<div class="bar"><b>处理步骤</b><label><input type="checkbox" id="multi"> 组合多个工具</label></div>
+<div id="steps"></div>
+<p id="hint"></p>
+<div class="options">
+<label id="linkOption"><input type="checkbox" id="links" checked> 保留链接地址</label>
+<button id="view" hidden>查看原始文本</button>
+<span id="viewInfo"></span>
+</div>
+<div class="panels">
+<section><div class="bar"><label for="source">原文 <small id="tag">示例</small></label><button id="paste">粘贴</button></div>
+<div class="grid" hidden id="inputGrid" tabindex="0" aria-label="原文表格"></div>
+<textarea id="source" spellcheck="false" placeholder="在这里粘贴文本，或从 Excel 复制表格…"></textarea>
+<footer id="inCount"></footer></section>
+<section><div class="bar"><label for="out">处理结果</label><button id="copy">复制结果</button></div>
+<div class="grid" hidden id="outputGrid" tabindex="0" aria-label="结果表格"></div>
+<textarea id="out" spellcheck="false" readonly placeholder="处理结果将实时显示在这里"></textarea>
+<footer id="outCount"></footer></section>
+</div>
+<div class="bar bottom"><span id="status" role="status"></span><button id="download">↓ 保存为 TXT</button></div>
+</div></div>
+</main>
+<dialog id="confirm"><h3>用示例替换原文？</h3><p>当前输入的文本将被清除。</p><form method="dialog"><button>取消</button><button value="yes">替换</button></form></dialog>
+</body></html>
