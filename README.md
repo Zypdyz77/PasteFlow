@@ -2,7 +2,7 @@
 
 **把 AI 回答、PDF 文字和 Excel 表格整理成可以直接粘贴的文本。** 无需注册，12 种工具可组合，原文与结果并排显示。
 
-[在线体验](https://sdemiya7-beep.github.io/PasteFlow/) · [下载离线版](https://github.com/sdemiya7-beep/PasteFlow/releases/latest) · [反馈问题或建议](https://github.com/sdemiya7-beep/PasteFlow/issues/new) · [English](README.en.md) · [版本记录](CHANGELOG.md)
+[在线体验](https://zypdyz77.github.io/PasteFlow/) · [下载离线版](https://github.com/Zypdyz77/PasteFlow/releases/latest) · [反馈问题或建议](https://github.com/Zypdyz77/PasteFlow/issues/new) · [English](README.en.md) · [版本记录](CHANGELOG.md)
 
 ![实际演示：去 Markdown、合并 PDF 断行和组合整理名单](docs/demo.gif)
 

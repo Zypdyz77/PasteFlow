@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $gh = (Get-Command gh -CommandType Application -ErrorAction SilentlyContinue).Source
 if (!$gh) { throw '请安装 GitHub CLI 并运行 gh auth login' }
 function Get-PasteFlowData([string]$Endpoint) {
-  $raw = & $gh api "repos/sdemiya7-beep/PasteFlow$Endpoint"
+  $raw = & $gh api "repos/Zypdyz77/PasteFlow$Endpoint"
   if ($LASTEXITCODE) { throw "读取失败 $Endpoint，本次未写入" }
   $raw | ConvertFrom-Json
 }

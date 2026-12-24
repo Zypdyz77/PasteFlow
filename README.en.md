@@ -1,6 +1,6 @@
 # PasteFlow
 
-[Try online](https://sdemiya7-beep.github.io/PasteFlow/) · [Download offline](https://github.com/sdemiya7-beep/PasteFlow/releases/latest) · [Feedback](https://github.com/sdemiya7-beep/PasteFlow/issues/new) · [简体中文](README.md)
+[Try online](https://zypdyz77.github.io/PasteFlow/) · [Download offline](https://github.com/Zypdyz77/PasteFlow/releases/latest) · [Feedback](https://github.com/Zypdyz77/PasteFlow/issues/new) · [简体中文](README.md)
 
 An offline clipboard text cleaner for Markdown, spreadsheets and text copied from PDFs. The interface is in Simplified Chinese.
 

@@ -4,7 +4,7 @@
 
 ## 每周记录一次仓库数据
 
-维护者在 PowerShell 7 中安装并登录 GitHub CLI 后，在项目目录运行 `./metrics.ps1`。脚本只读 GitHub API，将汇总快照追加到本机 metrics.csv。需要仓库流量读取权限。也可以打开 [Traffic](https://github.com/sdemiya7-beep/PasteFlow/graphs/traffic) 查看。
+维护者在 PowerShell 7 中安装并登录 GitHub CLI 后，在项目目录运行 `./metrics.ps1`。脚本只读 GitHub API，将汇总快照追加到本机 metrics.csv。需要仓库流量读取权限。也可以打开 [Traffic](https://github.com/Zypdyz77/PasteFlow/graphs/traffic) 查看。
 
 - 仓库浏览、访客与克隆是最近 14 天的滚动统计，相邻快照不能相加。它们不包含在线工作台的页面访问统计。
 - 离线 ZIP 统计最新正式版本的累计下载次数。只在同一版本、同一资产内比较增量，重复下载也会计入。
