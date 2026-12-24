@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<title>PasteFlow · 文本工作台</title>
+<title>PasteFlow · 清理 AI 文本、合并 PDF 断行、转换 Excel 表格</title>
+<meta name="description" content="12 种可组合的免费开源文本工具，去除 Markdown 标记、整理名单、转换表格。无需注册，文本在浏览器本地处理。">
 <style>*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#192039;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;--blue:#304fdc;--line:#e0e4ee}
 .wrap{width:min(94%,1340px);margin:auto}.bar,strong,.layout,#steps,.panels{display:flex;align-items:center;gap:12px}.bar{justify-content:space-between}header{background:white;border-bottom:1px solid var(--line);padding:17px 0}strong{font-size:24px;letter-spacing:-1px}.privacy{font-size:13px;color:#127356;background:#eaf8f2;border-radius:20px;padding:6px 14px}
 .title{margin:26px 0 22px}h1{font-size:27px;margin:0}button{font:inherit;font-size:14px;border:1px solid var(--line);color:#394461;border-radius:9px;cursor:pointer;padding:8px 14px;background:white}button:hover{color:var(--blue);background:#f2f5ff}button:disabled{opacity:.5;cursor:default}button+button{margin-left:8px}
@@ -47,13 +48,24 @@ section .bar{flex-shrink:0}
   .work{padding:12px}
   .grid{padding:8px}
 }
+
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+a,#feedback{color:var(--blue);font-weight:600;font-size:14px}
+a{text-decoration:none}a:hover{text-decoration:underline}
+.title p{font-size:14px;margin:3px 0 0;color:#52617c}
+#report{width:min(94%,500px);color:inherit}
+#report h2{margin:0;font-size:20px}
+#template{border:1px solid var(--line);border-radius:10px;font-size:14px;background:#f6f8ff;height:155px;min-height:155px;max-height:none;margin-bottom:10px}
+#template:focus{outline:2px solid var(--blue)}
+#response{font-size:13px;color:#127356}
+@media(max-width:600px){header .bar{flex-wrap:wrap;gap:8px}header .actions{gap:10px;justify-content:space-between;width:100%}header{padding:10px 0}.privacy{font-size:12px}}
 </style>
 
 </head>
 <body>
-<header><div class="wrap bar"><strong><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#3457e9"/><path fill="white" d="M9 11h22l-4 6H9zm0 9h16l-4 6H9zm0 9h10l-4 5H9z" transform="translate(0 -2)"/></svg>PasteFlow</strong><span class="privacy">●　仅在本机处理</span></div></header>
+<header><div class="wrap bar"><strong><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#3457e9"/><path fill="white" d="M9 11h22l-4 6H9zm0 9h16l-4 6H9zm0 9h10l-4 5H9z" transform="translate(0 -2)"/></svg>PasteFlow</strong><div class="actions"><span class="privacy">●　仅在本机处理</span><a href="https://github.com/sdemiya7-beep/PasteFlow" target="_blank" rel="noreferrer">GitHub ↗</a><button id="feedback" aria-haspopup="dialog">使用反馈</button></div></div></header>
 <main class="wrap">
-<div class="bar title"><h1>文本工作台</h1><div><button id="undo" hidden>撤销清空</button><button id="example">载入示例</button><button id="clear">清空文本</button></div></div>
+<div class="bar title"><article><h1>文本工作台</h1><p>粘贴 AI 回答、PDF 文字或 Excel 表格，组合 12 种工具，实时对照结果。</p></article><div><button id="undo" hidden>撤销清空</button><button id="example">载入示例</button><button id="clear">清空文本</button></div></div>
 <div class="layout">
 <nav id="tools" aria-label="处理工具"></nav>
 <div class="work">
@@ -79,6 +91,18 @@ section .bar{flex-shrink:0}
 </div></div>
 </main>
 <dialog id="confirm"><h3>用示例替换原文？</h3><p>当前输入的文本将被清除。</p><form method="dialog"><button>取消</button><button value="yes">替换</button></form></dialog>
+<dialog id="report" aria-labelledby="reportTitle">
+<form method="dialog" class="bar"><h2 id="reportTitle">使用反馈</h2><button autofocus>关闭</button></form>
+<p>有 GitHub 账号？可在新窗口提交公开反馈。请使用虚构示例，不要填写个人信息或真实资料。</p>
+<div class="actions"><a target="_blank" rel="noreferrer" href="https://github.com/sdemiya7-beep/PasteFlow/issues/new?template=bug.md">报告问题 ↗</a><a target="_blank" rel="noreferrer" href="https://github.com/sdemiya7-beep/PasteFlow/issues/new?title=%E5%BB%BA%E8%AE%AE%EF%BC%9A">提出建议 ↗</a></div>
+<p>没有账号或正在离线使用？复制下面的模板，填写后发给分享工具的人。页面不会自动发送反馈或附上原文。</p>
+<textarea readonly aria-label="反馈模板" id="template">使用场景（AI / PDF / Excel / 其他）：
+使用情况（仅试用 / 完成任务 / 多次使用）：
+工具和步骤：
+预期与实际结果（请用虚构示例）：
+建议或遇到的困难：</textarea>
+<div class="bar"><button id="copyTemplate">复制模板</button><span id="response" role="status"></span></div>
+</dialog>
 <script>'use strict'
 const Flow = (() => {
   const unique = items => [...new Set(items)].join('\n')
@@ -331,7 +355,7 @@ src.addEventListener('compositionstart',()=>{if(sample)src.select()})
 src.addEventListener('compositionend',()=>{sample=false;render()})
 src.addEventListener('paste',()=>{if(sample)src.select()})
 document.addEventListener('paste',e=>{
-  if(e.target===src||e.target===out||$('confirm').open)return
+  if(e.target===src||e.target===out||$('confirm').open||$('report').open)return
   const text=e.clipboardData?.getData('text/plain')
   if(text){e.preventDefault();setInput(text)}
 })
@@ -364,5 +388,20 @@ $('download').onclick=()=>{
   a.download='PasteFlow.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 update()
+
+$('feedback').onclick=()=>{
+  $('response').textContent=''
+  $('report').showModal()
+}
+$('copyTemplate').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('template').value)
+    $('response').textContent='已复制，请自行填写并发送。'
+  }catch{
+    $('template').focus()
+    $('template').select()
+    $('response').textContent='已选中，请手动复制。'
+  }
+}
 
 </script></body></html>

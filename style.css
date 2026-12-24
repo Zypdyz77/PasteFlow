@@ -40,3 +40,14 @@ section .bar{flex-shrink:0}
   .work{padding:12px}
   .grid{padding:8px}
 }
+
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+a,#feedback{color:var(--blue);font-weight:600;font-size:14px}
+a{text-decoration:none}a:hover{text-decoration:underline}
+.title p{font-size:14px;margin:3px 0 0;color:#52617c}
+#report{width:min(94%,500px);color:inherit}
+#report h2{margin:0;font-size:20px}
+#template{border:1px solid var(--line);border-radius:10px;font-size:14px;background:#f6f8ff;height:155px;min-height:155px;max-height:none;margin-bottom:10px}
+#template:focus{outline:2px solid var(--blue)}
+#response{font-size:13px;color:#127356}
+@media(max-width:600px){header .bar{flex-wrap:wrap;gap:8px}header .actions{gap:10px;justify-content:space-between;width:100%}header{padding:10px 0}.privacy{font-size:12px}}

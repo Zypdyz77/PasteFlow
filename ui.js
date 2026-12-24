@@ -142,7 +142,7 @@ src.addEventListener('compositionstart',()=>{if(sample)src.select()})
 src.addEventListener('compositionend',()=>{sample=false;render()})
 src.addEventListener('paste',()=>{if(sample)src.select()})
 document.addEventListener('paste',e=>{
-  if(e.target===src||e.target===out||$('confirm').open)return
+  if(e.target===src||e.target===out||$('confirm').open||$('report').open)return
   const text=e.clipboardData?.getData('text/plain')
   if(text){e.preventDefault();setInput(text)}
 })
@@ -175,3 +175,18 @@ $('download').onclick=()=>{
   a.download='PasteFlow.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
 update()
+
+$('feedback').onclick=()=>{
+  $('response').textContent=''
+  $('report').showModal()
+}
+$('copyTemplate').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('template').value)
+    $('response').textContent='已复制，请自行填写并发送。'
+  }catch{
+    $('template').focus()
+    $('template').select()
+    $('response').textContent='已选中，请手动复制。'
+  }
+}

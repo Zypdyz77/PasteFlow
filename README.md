@@ -1,10 +1,17 @@
 # PasteFlow · 离线文本工作台
 
-[English](README.en.md) · [版本记录](CHANGELOG.md) · [参与开发](CONTRIBUTING.md) · [MIT 许可证](LICENSE)
+**把 AI 回答、PDF 文字和 Excel 表格整理成可以直接粘贴的文本。** 无需注册，12 种工具可组合，原文与结果并排显示。
 
-从 AI 回答、PDF 或 Excel 复制文字后，在浏览器里整理格式。12 种工具可组合使用，支持对照原文、复制结果和保存 TXT。
+[在线体验](https://sdemiya7-beep.github.io/PasteFlow/) · [下载离线版](https://github.com/sdemiya7-beep/PasteFlow/releases/latest) · [反馈问题或建议](https://github.com/sdemiya7-beep/PasteFlow/issues/new) · [English](README.en.md) · [版本记录](CHANGELOG.md)
 
-![PasteFlow 处理 Markdown 示例](docs/preview.png)
+![实际演示：去 Markdown、合并 PDF 断行和组合整理名单](docs/demo.gif)
+
+| 你复制了什么 | 选什么工具 | 得到什么 |
+| --- | --- | --- |
+| AI 生成的周报 | 去 Markdown | 清除标题和加粗标记，统一列表符号 |
+| PDF 中的段落 | 合并 PDF 断行 | 拼接段内换行，保留段落间空行 |
+| 表格 | Excel → MD 或 MD → Excel | 可贴入文档或电子表格的文本 |
+| 重复名单 | 去首尾空格 → 删除空行 → 逐行去重 | 保留首次出现的顺序 |
 
 ## 下载与运行
 
@@ -27,6 +34,8 @@
 - 不上传、不写入浏览器本地存储。关闭前请保存所需结果。系统剪贴板历史由操作系统管理。
 
 ## 反馈与开发
+
+点击「使用反馈」提交公开 GitHub Issue，或复制模板发给分享者。离线处理不依赖网络，打开 GitHub 需要联网。没有自动上报或页面跟踪。详见[统计说明](docs/metrics.md)和[参与开发](CONTRIBUTING.md)。
 
 请使用虚构文本，提供使用的浏览器、操作顺序、输入示例、预期和实际输出。不要附上敏感资料。
 
